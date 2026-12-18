@@ -7,12 +7,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: HTML indir
+      - name: HTML ve simge indir
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p app/src/main/assets
+          mkdir -p app/src/main/assets app/src/main/res/mipmap-xxxhdpi icondl
           gh release download v1 --pattern '*.html' --output app/src/main/assets/index.html --clobber
+          gh release download v1 --pattern '*.png' --pattern '*.jpg' --pattern '*.jpeg' --dir icondl --clobber
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          convert "$(ls icondl/* | head -n 1)[0]" -resize 512x512^ -gravity center -extent 512x512 app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
