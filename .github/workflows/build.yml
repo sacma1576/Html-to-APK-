@@ -12,7 +12,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p app/src/main/assets
-          gh release download v1 --pattern '*.html' --output app/src/main/assets/index.html
+          gh release download v1 --pattern '*.html' --output app/src/main/assets/index.html --clobber
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
